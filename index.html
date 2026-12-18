@@ -25,23 +25,7 @@
   </head>
 
   <body>
-    <nav>
-      <div class="nav-container">
-	<div class="nav-logo">
-	</div>
-	<ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#publications" >Publications</a></li>
-            <li><a href="teaching.html" >Teaching</a></li>
-        </ul>
-        <a class="mobile-menu-toggle"></a>
-        <ul class="menu mobile-menu">
-            <li><a href="#about">About</a></li>
-            <li><a href="#publications">Publications</a></li>
-            <li><a href="teaching.html" >Teaching</a></li>
-        </ul>
-    </div>
-    </nav>
+    <div id="nav-placeholder"></div>
     <main>
       <section class="section-secondary">
 	<div class ="container container-middle">
@@ -67,9 +51,9 @@
 	  </div>
 	  <div class="row">
 	    <div class="col">
-	    <h4>About</h4>
+	    <h4 id="about">About</h4>
 	    <p>
-	      Since October 2025 I am a postdoc in the <i>Foundations of Security and Privacy Group</i> team led by <a href = "https://www.mpi-sp.org/barthe">Gilles Barthe</a> at the <a href="http://www.mpi-sp.org/">Max Planck Institute for Security and Privacy</a> of Bochum, Germany. My research interests include programming languages, program verification, security and logics. 
+	      Since October 2025 I am a postdoc in the <i>Foundations of Security and Privacy Group</i> team led by <a href = "https://www.mpi-sp.org/barthe">Gilles Barthe</a> at the <a href="http://www.mpi-sp.org/">Max Planck Institute for Security and Privacy</a> of Bochum, Germany. My research interests include probabilistic programming languages, their verification, security and logics. 
 	    </p>
 	    <p>
 	      From October 2022 to September 2025 I was PhD student of
@@ -84,6 +68,9 @@
 	      Lago</a>. I got my MSc in Computer Science at
 	      the <i>University of Bologna</i> in 2022.
 	    </p>
+	    <p>
+	      For more information, see my <a href="docs/cv_davoli.pdf">CV</a>.
+	    </p>
 	    </div>
 	  </div>
 	</div>
@@ -92,19 +79,32 @@
 	<div class ="container container-middle">
 	  <div class="row">
 	    <div class="col">
-	      <h4>Publications</h4>
-	      <h6>Conference and journal papers</h6>
-	      <p id="publications">
+	      <h4 id="scientific-activity">Scientific activity</h4>
+	      <h6>Journal papers</h6>
+	      <p id="pub_journal">
 		Please wait while the bibliography is loading...
 	      </p>
-	      <h6> Technical reports and pre-prints </h6>
-	      <p id="tech_reports">
+	      <h6>Conference papers</h6>
+	      <p id="pub_conference">
 		Please wait while the bibliography is loading...
 	      </p>
-	      </p>
-	      <h6> PhD thesis </h6>
-	      <p id="thesis">
+	      <h6>Preprints</h6>
+	      <p id="pub_preprint">
 		Please wait while the bibliography is loading...
+	      </p>
+	      <h6>Drafts</h6>
+	      <p id="pub_draft">
+		Please wait while the bibliography is loading...
+	      </p>
+	      <h6>Theses</h6>
+	      <p id="pub_thesis">
+		Please wait while the bibliography is loading...
+	      </p>
+	      <h6>Programme committees and reviewing</h6>
+	      <p>
+	      	I am a programme committee member for CCS 2027, ASIACCS 2027, ESOP 2027
+	      	and ICFP 2026, and for the PriSC 2026 workshop. I have also served
+	      	as a sub-reviewer for USENIX Security 2025, FSTTCS 2025 and FM 2024.
 	      </p>
 	    </div>
 	  </div>
@@ -116,6 +116,7 @@
 	    <div class="col">
       	      <h4>Talks</h4>
 	      <ul>
+		<li> <strong>Computational Probabilistic Kernel Safety in the Spectre Era</strong>, PriSC 2027, slides are WIP.
 		<li> <strong>SCHERI: Provably Secure Speculation Under the Constant-Time Policy for CHERI</strong>, CCS 2026,<a href = "docs/scheri_ccs.pdf"> slides</a>. 
 		<li> <strong>dfence: Fine-Grained Speculation Barriers for Efficient and Effective Hardware-Software Protection in the Spectre Era</strong>, CCS 2026,<a href = "docs/dfence_ccs.pdf"> slides</a>. 
 		<li> <strong>A quantitative probabilistic relational Hoare logic</strong>, POPL 2025,<a href = "docs/erhl_popl.pdf"> slides</a>. 
@@ -133,7 +134,6 @@
     <script src="mobile-menu.js"></script>
     <script src="citation.js"></script>
     <script>
-      $('.mobile-menu').hide()
 
       function add_links(text){
 	  t_arr = text.split(' ');
@@ -152,41 +152,28 @@
 	  return output.join(" ");
       }
 
-      function is_tech(pub){
-	  // return !pub.publisher;
-	  return pub["container-title"] == "CoRR";
-      }
-      
-      function is_thesis(pub){
-	  // return !pub.publisher;
-	  console.log(pub["genre"]);
-	  return pub["genre"] == "phdthesis";
-      }
-
       function show_bib(data){
-	  publications= citation(data).data;
-	  list_pub =  $("<ul>");
-	  list_tech =  $("<ul>");
-	  list_thesis =  $("<ul>");
+	  var lists = {};
+	  var keys = ["journal", "conference", "preprint", "draft", "thesis"];
+	  keys.forEach(function (k) { lists[k] = $("<ul>"); });
+	  var publications = citation(data).data;
 	  for (var i in publications){
-	      publications[i].title = "<strong>" + publications[i].title + "</strong>";
-	      item = $("<li>");
-	      text = citation(publications[i]).format("bibliography");
-	      text = add_links(text);
-	      $(item).append(text);
-	      if (is_thesis(publications[i]))
-	          $(list_thesis).append(item);
-	      else if (is_tech(publications[i]))
-                  $(list_tech).append(item);		  
-	      else
-	          $(list_pub).append(item);
+	      var pub = publications[i];
+	      pub.title = "<strong>" + pub.title + "</strong>";
+	      // venue in italics
+	      // acronym (last parenthesised part) in bold inside the italic venue
+	      function venue(v){ return "<em>" + v.replace(/\(([^()]*)\)\s*$/, "(<strong>$1</strong>)") + "</em>"; }
+	      if (pub["container-title"]) pub["container-title"] = venue(pub["container-title"]);
+	      else if (pub.keyword == "preprint") pub.publisher = venue(pub.publisher);
+	      var item = $("<li>");
+	      var text = citation(pub).format("bibliography").replace(/\((\d{4})\)/, "(<strong>$1</strong>)"); // year in bold
+	      $(item).append(add_links(text));
+	      var k = lists[pub.keyword] ? pub.keyword : "conference";
+	      $(lists[k]).append(item);
 	  }
-	  $("#publications").text("");
-	  $("#publications").append(list_pub);
-	  $("#tech_reports").text("");
-	  $("#tech_reports").append(list_tech);
-	  $("#thesis").text("");
-	  $("#thesis").append(list_thesis);
+	  keys.forEach(function (k) {
+	      $("#pub_" + k).text("").append(lists[k]);
+	  });
       }
       
       publications = $.get("data/biblio.bib", function (data, status){

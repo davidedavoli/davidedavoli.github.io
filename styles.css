@@ -79,3 +79,21 @@ pre[class*=language-] {
 .modal {
     display: none;
 }
+
+/* Blue nav */
+nav, .nav { background: #1565c0; }
+nav a, .nav a, .nav-logo a { color: #fff; }
+.nav-links a:active { color: #bbdefb; }
+.nav-links a.active { border-bottom-color: #fff; }
+.mobile-menu-toggle::before { background: #fff; box-shadow: 0 8px 0 0 #fff, 0 16px 0 0 #fff; }
+.menu a { color: #424242; }
+
+/* Heavier body text (theme default is 300) */
+body { font-weight: 400; }
+
+/* Pages that are entirely grey */
+body.page-gray { background: #f5f5f5; }
+
+/* Plain lists: filled dot, a little space between items */
+main ul { list-style: disc outside; padding-left: 1.2em; }
+main ul li { margin-bottom: 10px; }
